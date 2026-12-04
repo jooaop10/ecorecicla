@@ -1,0 +1,100 @@
+# Dependências e gerenciadores de pacotes
+node_modules/
+.pnp
+.pnp.*
+.npm/
+.pnpm-store/
+
+# Build Next.js, TypeScript e caches
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+.cache/
+.eslintcache
+
+# Variáveis de ambiente, segredos e chaves/certificados
+.env
+.env.*
+*.env
+.envrc
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+*.secret
+secrets.*
+
+# Backups e bancos locais (preserva migrations versionadas em drizzle/*.sql)
+*.dump
+*.bak
+*.backup
+backup_*.sql
+dump_*.sql
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Testes, cobertura e relatórios
+coverage/
+.nyc_output/
+.vitest/
+playwright-report/
+test-results/
+.playwright/
+
+# Logs e arquivos temporários
+*.log
+*.log.*
+logs/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Deploy / Cloud local
+.vercel/
+
+# IDEs e editores
+.vscode/
+.idea/
+*.iml
+.fleet/
+*.code-workspace
+
+# Sistema operacional
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Ferramentas de IA e agentes locais
+.agents/
+skills-lock.json
+GEMINI.md
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursor/
+.cursorrules
+.gemini/
+.windsurf/
+.codex/
+.aider*

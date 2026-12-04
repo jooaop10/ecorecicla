@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  /* Direção 1: Caderno de Bancada (Superfície pública) */
+  --bg: #f7f4ee;
+  --surface: #fdfbf7;
+  --raised: #efe9df;
+  --hairline: rgba(31, 27, 22, 0.1);
+  --hairline-strong: rgba(31, 27, 22, 0.18);
+
+  --text-1: #1f1b16;
+  --text-2: #5a5247;
+  --text-3: #6c6256;
+
+  /* 1 acento único com contraste >= 4.5:1 */
+  --accent: #1e6049;
+  --accent-hover: #164a38;
+  --accent-soft: #eaf2ee;
+  --accent-border: rgba(30, 96, 73, 0.24);
+  --accent-ink: #174c39;
+
+  --btn-primary-bg: #1e6049;
+  --btn-primary-hover: #164a38;
+  --btn-primary-text: #ffffff;
+
+  /* Raios aninhados */
+  --r-sm: 6px;
+  --r-ctrl: 8px;
+  --r-card: 14px;
+  --r-panel: 18px;
+
+  /* Sombras neutras suaves */
+  --shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-float: 0 10px 28px rgba(31, 27, 22, 0.07);
+
+  /* Semânticas contidas para os 7 status */
+  --st-wait-dot: #b45309;
+  --st-wait-bg: #fef8ec;
+  --st-wait-bd: #ead4a6;
+  --st-wait-tx: #7c3a06;
+
+  --st-anal-dot: #2563a6;
+  --st-anal-bg: #f0f6fc;
+  --st-anal-bd: #c7dcf0;
+  --st-anal-tx: #1b4370;
+
+  --st-recv-dot: #4338ca;
+  --st-recv-bg: #eef2fa;
+  --st-recv-bd: #c5d0ea;
+  --st-recv-tx: #2b2a78;
+
+  --st-appr-dot: #0f766e;
+  --st-appr-bg: #edf8f6;
+  --st-appr-bd: #bce2dc;
+  --st-appr-tx: #114e49;
+
+  --st-dona-dot: #15803d;
+  --st-dona-bg: #edf8f1;
+  --st-dona-bd: #bbe2c8;
+  --st-dona-tx: #14532d;
+
+  --st-recy-dot: #4d7c0f;
+  --st-recy-bg: #f3f8eb;
+  --st-recy-bd: #cce0b0;
+  --st-recy-tx: #365314;
+
+  --st-canc-dot: #737373;
+  --st-canc-bg: #f4f4f5;
+  --st-canc-bd: #d4d4d8;
+  --st-canc-tx: #404040;
+
+  --err-bg: #fdf2f2;
+  --err-bd: #f0c4c4;
+  --err-tx: #991b1b;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-menu: 180ms;
+  --dur-enter: 320ms;
+}
+
+/* Superfícies estritamente neutras (Graphite Light) para /admin/* */
+.admin-surface {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --raised: #f4f4f5;
+  --hairline: rgba(23, 23, 23, 0.09);
+  --hairline-strong: rgba(23, 23, 23, 0.18);
+  --text-1: #171717;
+  --text-2: #525252;
+  --text-3: #666666;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-float: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+@layer base {
+  body {
+    background-color: var(--bg);
+    color: var(--text-1);
+    font-family: var(--font-ui), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.025em;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,558 @@
+{
+  "id": "a0b31ce9-6132-4c88-b850-7d068215ba9a",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.equipamentos": {
+      "name": "equipamentos",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "protocolo": {
+          "name": "protocolo",
+          "type": "varchar(32)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "origem": {
+          "name": "origem",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "doador_nome": {
+          "name": "doador_nome",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "doador_telefone": {
+          "name": "doador_telefone",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "doador_email": {
+          "name": "doador_email",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "doador_bairro": {
+          "name": "doador_bairro",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "categoria": {
+          "name": "categoria",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "marca": {
+          "name": "marca",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "modelo": {
+          "name": "modelo",
+          "type": "varchar(80)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "condicao_funcionamento": {
+          "name": "condicao_funcionamento",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "estado_conservacao": {
+          "name": "estado_conservacao",
+          "type": "varchar(30)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "descricao": {
+          "name": "descricao",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "consentimento_privacidade": {
+          "name": "consentimento_privacidade",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "assinatura_dedup": {
+          "name": "assinatura_dedup",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "recebido_em": {
+          "name": "recebido_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "equipamentos_protocolo_uidx": {
+          "name": "equipamentos_protocolo_uidx",
+          "columns": [
+            {
+              "expression": "protocolo",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "equipamentos_status_criado_em_idx": {
+          "name": "equipamentos_status_criado_em_idx",
+          "columns": [
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "criado_em",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "equipamentos_dedup_criado_em_idx": {
+          "name": "equipamentos_dedup_criado_em_idx",
+          "columns": [
+            {
+              "expression": "assinatura_dedup",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "criado_em",
+              "isExpression": false,
+              "asc": false,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "equipamentos_origem_chk": {
+          "name": "equipamentos_origem_chk",
+          "value": "origem IN ('COMUNIDADE', 'PRESENCIAL')"
+        },
+        "equipamentos_status_chk": {
+          "name": "equipamentos_status_chk",
+          "value": "status IN ('AGUARDANDO_AVALIACAO', 'EM_ANALISE', 'RECEBIDO', 'APROVADO_REAPROVEITAMENTO', 'ENCAMINHADO_DOACAO', 'ENCAMINHADO_RECICLAGEM', 'CANCELADO')"
+        },
+        "equipamentos_categoria_chk": {
+          "name": "equipamentos_categoria_chk",
+          "value": "categoria IN ('COMPUTADOR_NOTEBOOK', 'CELULAR_TABLET', 'MONITOR_TV', 'IMPRESSORA_PERIFERICO', 'CABOS_CARREGADORES', 'COMPONENTES_PECAS', 'OUTRO')"
+        },
+        "equipamentos_condicao_chk": {
+          "name": "equipamentos_condicao_chk",
+          "value": "condicao_funcionamento IN ('FUNCIONA', 'FUNCIONA_PARCIALMENTE', 'NAO_LIGA_DEFEITO', 'NAO_SEI_INFORMAR')"
+        },
+        "equipamentos_conservacao_chk": {
+          "name": "equipamentos_conservacao_chk",
+          "value": "estado_conservacao IN ('BOM', 'REGULAR', 'RUIM_AVARIADO')"
+        },
+        "equipamentos_comunidade_rn02_chk": {
+          "name": "equipamentos_comunidade_rn02_chk",
+          "value": "(\"equipamentos\".\"origem\" <> 'COMUNIDADE') OR (\"equipamentos\".\"doador_nome\" IS NOT NULL AND \"equipamentos\".\"doador_bairro\" IS NOT NULL AND \"equipamentos\".\"consentimento_privacidade\" = true AND (\"equipamentos\".\"doador_telefone\" IS NOT NULL OR \"equipamentos\".\"doador_email\" IS NOT NULL))"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.historico_movimentacoes": {
+      "name": "historico_movimentacoes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "equipamento_id": {
+          "name": "equipamento_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status_anterior": {
+          "name": "status_anterior",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "status_novo": {
+          "name": "status_novo",
+          "type": "varchar(40)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operador_id": {
+          "name": "operador_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "autor_rotulo": {
+          "name": "autor_rotulo",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "observacao_publica": {
+          "name": "observacao_publica",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "observacao_interna": {
+          "name": "observacao_interna",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "historico_equipamento_criado_em_idx": {
+          "name": "historico_equipamento_criado_em_idx",
+          "columns": [
+            {
+              "expression": "equipamento_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "criado_em",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "historico_movimentacoes_equipamento_id_equipamentos_id_fk": {
+          "name": "historico_movimentacoes_equipamento_id_equipamentos_id_fk",
+          "tableFrom": "historico_movimentacoes",
+          "tableTo": "equipamentos",
+          "columnsFrom": [
+            "equipamento_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "historico_movimentacoes_operador_id_operadores_id_fk": {
+          "name": "historico_movimentacoes_operador_id_operadores_id_fk",
+          "tableFrom": "historico_movimentacoes",
+          "tableTo": "operadores",
+          "columnsFrom": [
+            "operador_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "historico_status_anterior_chk": {
+          "name": "historico_status_anterior_chk",
+          "value": "status_anterior IS NULL OR status_anterior IN ('AGUARDANDO_AVALIACAO', 'EM_ANALISE', 'RECEBIDO', 'APROVADO_REAPROVEITAMENTO', 'ENCAMINHADO_DOACAO', 'ENCAMINHADO_RECICLAGEM', 'CANCELADO')"
+        },
+        "historico_status_novo_chk": {
+          "name": "historico_status_novo_chk",
+          "value": "status_novo IN ('AGUARDANDO_AVALIACAO', 'EM_ANALISE', 'RECEBIDO', 'APROVADO_REAPROVEITAMENTO', 'ENCAMINHADO_DOACAO', 'ENCAMINHADO_RECICLAGEM', 'CANCELADO')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.operadores": {
+      "name": "operadores",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "nome": {
+          "name": "nome",
+          "type": "varchar(120)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "email": {
+          "name": "email",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "senha_hash": {
+          "name": "senha_hash",
+          "type": "varchar(255)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "ativo": {
+          "name": "ativo",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": true
+        },
+        "tentativas_falhas": {
+          "name": "tentativas_falhas",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "bloqueado_ate": {
+          "name": "bloqueado_ate",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "atualizado_em": {
+          "name": "atualizado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "operadores_email_uidx": {
+          "name": "operadores_email_uidx",
+          "columns": [
+            {
+              "expression": "email",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "operadores_tentativas_falhas_chk": {
+          "name": "operadores_tentativas_falhas_chk",
+          "value": "\"operadores\".\"tentativas_falhas\" >= 0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.sessoes": {
+      "name": "sessoes",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "operador_id": {
+          "name": "operador_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "token_hash": {
+          "name": "token_hash",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "expira_em": {
+          "name": "expira_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "criado_em": {
+          "name": "criado_em",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {
+        "sessoes_token_hash_uidx": {
+          "name": "sessoes_token_hash_uidx",
+          "columns": [
+            {
+              "expression": "token_hash",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "sessoes_operador_id_idx": {
+          "name": "sessoes_operador_id_idx",
+          "columns": [
+            {
+              "expression": "operador_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "sessoes_expira_em_idx": {
+          "name": "sessoes_expira_em_idx",
+          "columns": [
+            {
+              "expression": "expira_em",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "sessoes_operador_id_operadores_id_fk": {
+          "name": "sessoes_operador_id_operadores_id_fk",
+          "tableFrom": "sessoes",
+          "tableTo": "operadores",
+          "columnsFrom": [
+            "operador_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
